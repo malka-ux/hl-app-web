@@ -1,0 +1,223 @@
+@import "tailwindcss";
+
+@custom-variant dark (&:where(.dark, .dark *));
+
+:root {
+  --bg: #0a0e17;
+  --bg-gradient: linear-gradient(135deg, #0a0e17 0%, #0f1628 50%, #0a0e17 100%);
+  --card: #141b2d;
+  --card-hover: #1a2345;
+  --card2: #1a2340;
+  --border: #2a3555;
+  --border-glow: #4a8cff;
+  --text: #f0f4ff;
+  --text-dim: #8899c0;
+  --biru: #4a8cff;
+  --biru-gradient: linear-gradient(135deg, #4a8cff, #6b5cff);
+  --hijau: #2ecc71;
+  --hijau-gradient: linear-gradient(135deg, #2ecc71, #27ae60);
+  --kuning: #f1c40f;
+  --merah: #e74c3c;
+  --shadow: 0 4px 24px rgba(0,0,0,0.4);
+  --shadow-hover: 0 8px 40px rgba(74,140,255,0.15);
+  --radius: 14px;
+  --radius-sm: 10px;
+  --transition: all 0.2s ease;
+}
+
+* {
+  -webkit-tap-highlight-color: transparent;
+}
+
+html {
+  font-size: 18px;
+}
+
+body {
+  background: var(--bg-gradient);
+  color: var(--text);
+  font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+  -webkit-font-smoothing: antialiased;
+  min-height: 100vh;
+  line-height: 1.6;
+}
+
+/* Card dengan efek glass */
+.card {
+  background: var(--card);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  box-shadow: var(--shadow);
+  transition: var(--transition);
+}
+.card:hover {
+  border-color: rgba(74,140,255,0.2);
+  box-shadow: var(--shadow-hover);
+}
+
+/* Card clickable dengan hover effect */
+.card-clickable {
+  cursor: pointer;
+  transition: var(--transition);
+}
+.card-clickable:hover {
+  background: var(--card-hover);
+  transform: translateY(-2px);
+  box-shadow: var(--shadow-hover);
+}
+
+/* Badge */
+.badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  padding: 4px 12px;
+  border-radius: 8px;
+  font-size: 0.7rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.03em;
+}
+.badge-success { background: rgba(46,204,113,0.12); color: #2ecc71; }
+.badge-warning { background: rgba(241,196,15,0.12); color: #f1c40f; }
+
+/* Tombol */
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  padding: 12px 24px;
+  border-radius: var(--radius);
+  font-weight: 700;
+  font-size: 0.85rem;
+  transition: var(--transition);
+  cursor: pointer;
+  border: none;
+  min-height: 48px;
+}
+.btn-primary {
+  background: var(--biru-gradient);
+  color: #fff;
+}
+.btn-primary:hover:not(:disabled) {
+  transform: translateY(-1px);
+  box-shadow: 0 6px 20px rgba(74,140,255,0.3);
+}
+.btn-success {
+  background: var(--hijau-gradient);
+  color: #000;
+}
+.btn-success:hover:not(:disabled) {
+  transform: translateY(-1px);
+  box-shadow: 0 6px 20px rgba(46,204,113,0.3);
+}
+.btn:disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
+}
+
+/* Input fields */
+input, select, textarea {
+  font-size: 16px !important; /* iOS fix */
+  padding: 14px 18px !important;
+  border-radius: var(--radius) !important;
+  background: var(--bg) !important;
+  border: 2px solid var(--border) !important;
+  color: var(--text) !important;
+  outline: none !important;
+  transition: var(--transition) !important;
+  min-height: 48px;
+}
+input:focus, select:focus, textarea:focus {
+  border-color: var(--biru) !important;
+  box-shadow: 0 0 0 3px rgba(74,140,255,0.15) !important;
+}
+input::placeholder {
+  color: var(--text-dim);
+  opacity: 0.6;
+}
+
+/* Tabel */
+table {
+  width: 100%;
+  border-collapse: separate;
+  border-spacing: 0;
+}
+th {
+  padding: 14px 16px;
+  text-align: left;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  font-size: 0.7rem;
+  color: var(--text-dim);
+  background: var(--card2);
+  position: sticky;
+  top: 0;
+  z-index: 10;
+}
+td {
+  padding: 14px 16px;
+  border-top: 1px solid var(--border);
+  font-size: 0.85rem;
+}
+tr:hover td {
+  background: rgba(74,140,255,0.03);
+}
+
+/* Link */
+a {
+  color: var(--biru);
+  transition: var(--transition);
+}
+a:hover {
+  opacity: 0.85;
+}
+
+/* Scrollbar */
+::-webkit-scrollbar { width: 6px; height: 6px; }
+::-webkit-scrollbar-track { background: transparent; }
+::-webkit-scrollbar-thumb { background: var(--border); border-radius: 3px; }
+::-webkit-scrollbar-thumb:hover { background: var(--text-dim); }
+
+/* Horizontal scroll untuk tabel di mobile */
+.table-scroll {
+  overflow-x: auto;
+  -webkit-overflow-scrolling: touch;
+}
+.table-scroll::-webkit-scrollbar { height: 4px; }
+.table-scroll::-webkit-scrollbar-thumb { background: var(--border); border-radius: 2px; }
+
+/* Prevent text overflow */
+.min-w-0 { min-width: 0; }
+.truncate { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+
+/* Search input — padding-left untuk icon search */
+.search-field input {
+  padding-left: 48px !important;
+}
+
+/* Animasi loading */
+@keyframes pulse {
+  0%, 100% { opacity: 1; }
+  50% { opacity: 0.5; }
+}
+.loading-pulse {
+  animation: pulse 1.5s ease-in-out infinite;
+}
+
+/* Gradient text */
+.gradient-text {
+  background: var(--biru-gradient);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+}
+
+/* Responsive typography */
+@media (max-width: 640px) {
+  html { font-size: 16px; }
+  .card { border-radius: 12px; }
+  th, td { padding: 12px; }
+}
